@@ -13,6 +13,7 @@ import {initialiserToutesLesCartes} from "/composant/fonction/openclose.js";
 
 // récupération des données transmises à l'interface
 const laProchaineEpreuve = getData("laProchaineEpreuve");
+const dernierClassement = getData("dernierClassement");
 
 
 // Récupération des éléments de l'interface
@@ -41,10 +42,25 @@ const dateFormatee = dateObj.toLocaleDateString('fr-FR', {
 // Injection dans l'élément HTML
 document.getElementById("dateEpreuve").innerText = dateFormatee;
 
+const sectionDernierClassement = document.getElementById("sectionDernierClassement");
+if (dernierClassement) {
+    const dateClassement = new Date(`${dernierClassement.date}T00:00:00`);
+    const dateClassementFormatee = dateClassement.toLocaleDateString('fr-FR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    });
+    const lien = document.getElementById("lienDernierClassement");
+    lien.href = dernierClassement.url;
+    lien.textContent = `${dernierClassement.titre} — ${dateClassementFormatee}`;
+    lien.target = '_blank';
+    lien.rel = 'noopener';
+    sectionDernierClassement.hidden = false;
+}
+
 
 
 initialiserToutesLesCartes();
-
 
 
 

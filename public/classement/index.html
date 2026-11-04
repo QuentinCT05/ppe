@@ -1,10 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Les Derniers Résultats</title>
 </head>
 <body>
-$END$
+<div class="page-card">
+  <header class="page-header">
+    <div class="page-header-top">
+      <h1 class="page-title">
+        Derniers Résultats
+      </h1>
+    </div>
+  </header>
+  <div class="page-body">
+
+    <!-- Section Ajout -->
+    <section class="bloc-info section-ajout">
+      <h2>Ajout d'un classement</h2>
+      <div id="msg"></div>
+      <div class="champ">
+        <label for="titreClassement" class="obligatoire">Titre de la course</label>
+        <input type="text" id="titreClassement" maxlength="100" required>
+      </div>
+      <div class="champ">
+        <label for="dateClassement" class="obligatoire">Date de la course</label>
+        <input type="date" id="dateClassement" required>
+      </div>
+      <div class="champ">
+        <label for="btnFichier" class="obligatoire">
+          Fichier PDF <span class="commentaire">(taille limitée à 1 000 Ko)</span>
+        </label>
+        <div class="groupe-fichier">
+          <button id="btnFichier" type="button" class="btn btn-primary">Choisir un fichier</button>
+          <span id="nomFichier"></span>
+        </div>
+        <input type="file" id="fichier" accept=".pdf" style="display: none">
+      </div>
+      <button id="btnAjouter" type="button" class="btn btn-primary">Ajouter</button>
+    </section>
+
+    <!-- Section Affichage des documents -->
+    <section class="bloc-info section-documents">
+      <h2>Classements téléversés</h2>
+      <div class="table-conteneur">
+        <table>
+          <thead>
+          <tr>
+            <th class="col-action">Action</th>
+            <th class="col-date">Date de la course</th>
+            <th class="col-document">Titre de la course</th>
+          </tr>
+          </thead>
+          <tbody id="lesLignes"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+<!-- Template pour une ligne du tableau -->
+<template id="tplLigneDocument">
+  <tr>
+    <td class="col-action text-center">
+      <button type="button" class="btn-modifier btn btn-primary">Modifier</button>
+      <button type="button" class="btn-choisir-remplacement btn btn-primary" hidden>Choisir un nouveau PDF </button>
+      <input type="file" class="input-remplacement" accept=".pdf" hidden>
+      <span class="nom-remplacement"></span>
+      <button type="button" class="btn-enregistrer btn btn-primary" hidden>Enregistrer</button>
+      <button type="button" class="btn-annuler btn btn-primary" hidden>Annuler</button>
+      <button type="button" class="btn-supprimer btn btn-primary" title="Supprimer le document">❌</button>
+    </td>
+    <td class="col-date">
+      <span class="date-affichee"></span>
+      <input type="date" class="date-edition" hidden>
+    </td>
+    <td class="col-document">
+      <a href="" target="doc" class="lien-document"></a>
+      <input type="text" class="titre-edition" maxlength="100" hidden>
+    </td>
+  </tr>
+</template>
 </body>
 </html>
