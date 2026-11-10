@@ -1,0 +1,26 @@
+.page-classements-suppression {
+    padding: 0;
+}
+
+.page-classements-suppression .section-documents {
+    width: 100%;
+}
+
+.page-classements-suppression .section-documents h2 {
+    margin: 0;
+    padding: 1rem 1.2rem;
+    background: rgb(119 164 228);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.page-classements-suppression .table-conteneur {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.page-classements-suppression table {
+    width: 100%;
+    margin: 0;
+}

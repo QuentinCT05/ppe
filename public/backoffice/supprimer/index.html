@@ -1,0 +1,37 @@
+<div class="page-card">
+    <header class="page-header">
+        <div class="page-header-top">
+            <h1 class="page-title">Supprimer un classement</h1>
+        </div>
+    </header>
+    <div class="page-body page-classements-suppression">
+        <div id="msg"></div>
+        <section class="section-documents">
+            <h2>Classements téléversés</h2>
+            <div class="table-conteneur">
+                <table>
+                    <thead>
+                    <tr>
+                        <th class="col-action">Action</th>
+                        <th class="col-date">Date de la course</th>
+                        <th class="col-document">Titre de la course</th>
+                    </tr>
+                    </thead>
+                    <tbody id="lesLignes"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+<template id="tplLigneDocument">
+    <tr>
+        <td class="col-action text-center">
+            <button type="button" class="btn-supprimer btn btn-primary">Supprimer</button>
+        </td>
+        <td class="col-date"></td>
+        <td class="col-document">
+            <a class="lien-document" target="_blank" rel="noopener"></a>
+        </td>
+    </tr>
+</template>

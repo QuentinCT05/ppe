@@ -12,6 +12,10 @@
       "href": "/backoffice/droit"
     },
     {
+      "label": "Supprimer",
+      "href": "/backoffice/supprimer"
+    },
+    {
       "label": "Déconnexion",
       "href": "/backoffice/deconnexion.php"
     }

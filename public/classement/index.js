@@ -3,7 +3,7 @@
 import {appelAjax} from "/composant/fonction/ajax.js";
 import {effacerLesErreurs} from "/composant/fonction/formulaire.js";
 import {fichierValide} from "/composant/fonction/fichier.js";
-import {afficherToast, confirmer} from "/composant/fonction/afficher.js";
+import {afficherToast} from "/composant/fonction/afficher.js";
 import {getData} from "/composant/fonction/page.js";
 
 let lesFichiers = getData('lesFichiers');
@@ -42,7 +42,6 @@ function afficher(data) {
         const nomRemplacement = ligne.querySelector('.nom-remplacement');
         const boutonEnregistrer = ligne.querySelector('.btn-enregistrer');
         const boutonAnnuler = ligne.querySelector('.btn-annuler');
-        const boutonSupprimer = ligne.querySelector('.btn-supprimer');
         const date = extraireDate(nom);
         const titre = extraireTitre(nom);
 
@@ -71,7 +70,6 @@ function afficher(data) {
         };
         boutonEnregistrer.onclick = () => modifier(nom, dateEdition, titreEdition, fichierRemplacement);
         boutonAnnuler.onclick = () => afficher(lesFichiers);
-        boutonSupprimer.onclick = () => confirmer(() => supprimer(nom));
         fragment.appendChild(ligne);
     }
 
@@ -154,18 +152,6 @@ function modifier(nom, champDate, champTitre, champFichier) {
             lesFichiers = data;
             afficher(data);
             afficherToast("Le classement a été mis à jour.");
-        }
-    });
-}
-
-function supprimer(nom) {
-    effacerLesErreurs();
-    appelAjax({
-        url: 'ajax/supprimer.php',
-        data: {nomFichier: nom},
-        success: (data) => {
-            lesFichiers = data;
-            afficher(data);
         }
     });
 }
