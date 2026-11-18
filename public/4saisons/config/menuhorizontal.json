@@ -16,6 +16,10 @@
     {
       "label": "Les Parcours",
       "href": "/4saisons/parcours"
+    },
+    {
+      "label": "Classement",
+      "href": "/4saisons/classement"
     }
   ]
 }
