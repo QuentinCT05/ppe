@@ -35,7 +35,7 @@ if (!$fileManager->existe($nomFichier)) {
 }
 
 $parametres = [
-    'maxSize' => 1000 * 1024,
+    'maxSize' => 2000 * 1024,
     'lesExtensions' => ['pdf'],
     'lesTypes' => ['application/pdf'],
 ];

@@ -13,7 +13,7 @@ import {initialiserToutesLesCartes} from "/composant/fonction/openclose.js";
 
 // récupération des données transmises à l'interface
 const laProchaineEpreuve = getData("laProchaineEpreuve");
-const dernierClassement = getData("dernierClassement");
+const derniersClassements = getData("derniersClassements");
 
 
 // Récupération des éléments de l'interface
@@ -43,25 +43,29 @@ const dateFormatee = dateObj.toLocaleDateString('fr-FR', {
 document.getElementById("dateEpreuve").innerText = dateFormatee;
 
 const sectionDernierClassement = document.getElementById("sectionDernierClassement");
-if (dernierClassement) {
-    const dateClassement = new Date(`${dernierClassement.date}T00:00:00`);
-    const dateClassementFormatee = dateClassement.toLocaleDateString('fr-FR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-    });
-    const lien = document.getElementById("lienDernierClassement");
-    lien.href = dernierClassement.url;
-    lien.textContent = `${dernierClassement.titre} — ${dateClassementFormatee}`;
-    lien.target = '_blank';
-    lien.rel = 'noopener';
+if (derniersClassements.length > 0) {
+    const liste = document.getElementById("listeDerniersClassements");
+    for (const classement of derniersClassements) {
+        const dateClassement = new Date(`${classement.date}T00:00:00`);
+        const dateClassementFormatee = dateClassement.toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        });
+        const lien = document.createElement('a');
+        lien.className = 'home-link-list__item';
+        lien.href = classement.url;
+        lien.textContent = `${classement.titre} — ${dateClassementFormatee}`;
+        lien.target = '_blank';
+        lien.rel = 'noopener';
+        liste.appendChild(lien);
+    }
     sectionDernierClassement.hidden = false;
 }
 
 
 
 initialiserToutesLesCartes();
-
 
 
 

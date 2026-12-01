@@ -12,7 +12,7 @@ require $_SERVER['DOCUMENT_ROOT'] . "/../bootstrap/bootstrap.php";
 $dossierPdf = DOSSIER_WWW . '/data/classement';
 $fileManager = new FileManager($dossierPdf);
 $lesParametres = [
-    'maxSize' => 1000 * 1024,
+    'maxSize' => 2000 * 1024,
     'lesExtensions' => ['pdf'],
     'lesTypes' => ['application/pdf'],
 ];
